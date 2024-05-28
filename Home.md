@@ -2,6 +2,13 @@
 
 <div align="justify">
 
+## Participants: Name - UPF Nº - Github
+Oscar Salueña Pujolràs - U232300 - OscarSalu85/patata85
+
+Alex Roig Balsells - U233528 - Roigbal2
+
+Guillermo Sánchez Bordejé - U231911 - Guille22Hola
+
 ## Table of contents:
 1. Introduction
 2. Project Objectives
@@ -15,14 +22,6 @@
     1. Dataset description and processing
 4. Ethical Considerations
 5. References
-
-
-## Participants: Name - UPF Nº - Github
-Oscar Salueña Pujolràs - U232300 - OscarSalu85/patata85
-
-Alex Roig Balsells - U233528 - Roigbal2
-
-Guillermo Sánchez Bordejé - U231911 - Guille22Hola
 
 ## Introduction:
 This section should describe the context, problem definition, existing solutions you looked at for inspiration, your proposal and objectives met, and the structure of the report.
