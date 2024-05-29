@@ -74,16 +74,16 @@ Finally, the sceneNodes struct was simply a Scenario array containing all the in
 ```
 
 1. **In each scenario we have:**
-* A name that identifies the scenario (string).
-* The name of the image file of the scenario (string).
-* The description of the scenario (string).
-* The question for the decision (string).
-* An array of options where each has:
-    * An identifier (string).
-    * A text shown after choosing the option (string).
-    * An array of enemies for the combat where each has the name of the enemy (string).
+    * A name that identifies the scenario (string).
+    * The name of the image file of the scenario (string).
+    * The description of the scenario (string).
+    * The question for the decision (string).
+    * An array of options where each has:
+        * An identifier (string).
+        * A text shown after choosing the option (string).
+        * An array of enemies for the combat where each has the name of the enemy (string).
 
-To use them, we extract the scenarios from the json and put them into an array of Scenarios, we set the current scenario as the first one and to traverse them we just search for the next one in the array and set it to the current scenario. To search them we loop through the array and compare the names with the string of the next one. 
+    To use them, we extract the scenarios from the json and put them into an array of Scenarios, we set the current scenario as the first one and to traverse them we just search for the next one in the array and set it to the current scenario. To search them we loop through the array and compare the names with the string of the next one. 
 
 Each scenario is a compound of 3 structures (4 if we include the enemies for each option):
 * Scenario
@@ -123,13 +123,51 @@ In terms of time it takes O(N) time to extract all the information of the json a
         * Takes time and a lot of lines of code to implement the extraction of the json.
         * The traversal of the array is not as efficient as using “real” graphs.
 
-    * **Time:** 8-12h, due to a continuous update of the system during the whole project.
-    * **Location:**
-        * scenarioData.json → Json with all scenarios.
-        * dataR.h (from line 293) → Data read of scenarios.
-        * game.h (from line 423) → Memory allocation for scenarios.
-        * structures.h (from line 43) → Declaration of structures.
-3. Creation of a graph (by adjacency matrix or adjacency list) of 4 scenarios.
+* **Time:** 8-12h, due to a continuous update of the system during the whole project.
+* **Location:**
+    * scenarioData.json → Json with all scenarios.
+    * dataR.h (from line 293) → Data read of scenarios.
+    * game.h (from line 423) → Memory allocation for scenarios.
+    * structures.h (from line 43) → Declaration of structures.
+#### 3. Creation of a graph (by adjacency matrix or adjacency list) of 4 scenarios.
+* **Overview:** When creating the graph for the scenarios, we decided to implement a rather different approach. Inside of the main data struct the current_scenario structure is contained. This scenario would count as the root of a tree-like structure. Inside each scenario structure there’s 2 string variables containing the name of the adjacent scenarios. When the player wants to move to the next scenario, the name of the adjacent scenarios are printed on screen. After selecting one of them, the program will obtain the information of that scenario through the scenario_list structure also found in the main data struct and move the root to this new scenario. This allows the program to not need to create a fully connected graph from the get go. It will rather create the graph step by step until the final scenario. Each node has 2 possible adjacent scenarios to go through indicated in the ScenarioData.json file. Additionally, all the information from the scenarios is pulled from the mentioned json file.
+* **Time**: 
+    * 2-3 hours to complete the graph traversal system.
+    * 5-6 hours to create and complete the ScenarioData.json file
+    * 2 hours to create the function that extracts the information from the json file
+* **Location:**
+Scenario traversal is located inside the Decision function in game.h (lines 538-651)
+Functions to extract scenario data from json files: dataR.h (lines 293-399)
+
+
+## Error Handling:
+Our approach was to reduce the probability of error by making sure the data imputed by the player or the content in files  is correct and making the system work based on the fact that the data is correct.
+
+An example would be inputting the index of an array, if we check that the input is a valid index for that array then we won’t have to worry about using that index. 
+
+Another example, this one less general and more related to our game would be reading from the files, if we are sure that the files have the correct format and content we don’t have to worry about some content not being there or having an incorrect format, with this we make our code simpler and easier to modify.
+
+
+## Data model design:
+![Alt text](https://i.imgur.com/AvJcG3V.png "Data model")
+
+We can divide the data in two big sections, the data (in RAM) and the Files.
+Inside the data we have the character, the current scenario and the sceneNode (list of scenarios).
+
+The character is extracted from the save data Json and once modified is saved in the save data Json. The skills are extracted from the skill data Json.
+
+The current scenario is extracted from the Save Data Json and once we change the scenario it is updated in the Save Data Json.
+
+The scenes in sceneNodes are extracted from the Scenario Data Json, the enemies inside the scenarios are extracted from the Enemy data Json, the skills from the enemies are extracted from the Enemy Skill data Json and finally the images of the scenarios are extracted from the images text files.
+
+## Dataset description and processing:
+
+## Ethical considerations:
+
+We ensure that every line of our code has been created by ourselves and we haven’t copied or searched on any web page or used any AI tool such as ChatGPT, Perplexity… in order to create and develop our code. Since our first moment we have created our code without the necessity of copying anything, but what we have done is search in some web pages some information on how some aspects of the code (Json, structures…) works. This research was done solely to enhance our understanding and improve the quality of our code, ensuring it is both efficient and clear. Our goal has always been to make our code as clear and understandable as possible. We believe that clarity is essential for effective teamwork and collaboration.We are committed to ethical development practices. This includes acknowledging our sources of information when we research coding techniques. We promote a culture of transparency and collaboration within our team. Every member is encouraged to the principles of originality and ethical coding practices. We strive for continuous improvement in our coding practices. This involves ongoing learning and staying updated with the latest developments in coding standards and always maintaining the originality and integrity of our work.
+
+## References:
+https://www.geeksforgeeks.org/cjson-json-file-write-read-modify-in-c/
 
 
 </div>
