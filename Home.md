@@ -139,6 +139,9 @@ In terms of time it takes O(N) time to extract all the information of the json a
 Scenario traversal is located inside the Decision function in game.h (lines 538-651)
 Functions to extract scenario data from json files: dataR.h (lines 293-399)
 
+### Desirable objectives met:
+### Optional objectives met:
+
 ## Solution:
 ### Error Handling:
 Our approach was to reduce the probability of error by making sure the data imputed by the player or the content in files  is correct and making the system work based on the fact that the data is correct.
