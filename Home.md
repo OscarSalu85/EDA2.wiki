@@ -67,6 +67,93 @@ This function allows the user to select 4 different skills from a list printed o
 
     1. **Structures:** For this project, most of the structs that had anything to do with the game’s main information were interconnected through a main struct called “data”. This data struct holds the character, current_scenario and the sceneNode structs. The character struct contains everything related to the main character: Name, stats and skills. The current_scenario struct, as its name indicates, holds all necessary information on the current scenario the player is in at the moment: The scenario name, description, its image text, the following decisions, the enemies, the adjacent scenarios and more.
 Finally, the sceneNodes struct was simply a Scenario array containing all the information on all the scenarios. This is where the current_scenario would obtain its information from. Aside from the main data struct a few more were used like the queue data structure used to keep track of the in combat turns or a stack structure used for the time-strike ability. 
+
+**Structures.h:**
+```C
+    //Skills
+    typedef struct Skills{
+        char *name;
+        char *description;
+        int duration;
+        int damage;
+        int modifiers[MOD_NUMBER];
+    }Skills;
+
+    //Character
+    typedef struct Character{
+        char *name;
+        int hp;
+        int current_hp;
+        int atk;
+        int def;
+        Skills *skill[MAX_SKILLS];
+    }Character;
+
+    //Enemy
+    typedef struct Enemy{
+        char *name;
+        int hp;
+        int atk;
+        int def;
+        int num_skills;
+        Skills skill[ENEMY_SKILL_AMM];
+    }Enemy;
+
+    //Option
+    typedef struct Option{
+        char r_text[MAX_CHAR_DESC];
+        Enemy *enemies[MAX_ENEMIES];
+    }Option;
+
+    //Decision
+    typedef struct Decisions{
+        char question[MAX_CHAR_DESC];
+        int n_options;
+        Option *options[MAX_OPTIONS];
+    }Decisions;
+
+    //Scenario
+    typedef struct Scenario{
+        char *name;
+        char *description;
+        char *image;
+        Decisions *decision;
+        char *next_scenario_name_1;
+        char *next_scenario_name_2;
+    }Scenario;
+
+    //DATA
+    typedef struct Data{
+        Character *character;
+        Scenario *current_scenario;
+        Scenario *sceneNodes;
+    }Data;
+
+    typedef struct Time_Strike{
+        Skills *array;
+        int used;
+        int num_skills;
+    }Time_Strike;
+
+
+```
+**Queue.h:**
+```C
+    typedef struct Turn{
+        char *name;
+        int mod[3];
+        int type;
+        Enemy *enemy;
+        struct Turn *next;
+    }Turn;
+
+    typedef struct Queue{
+        Turn *first;
+        Turn *last;
+    }Queue;
+```
+
+
 * **Time:** 10-15h due to these functions and structures needing to be constantly updated and implemented in almost every part of the code.
 * **Location:**
     * Character creation and configuration: game.h file (lines 17-376)
