@@ -141,15 +141,27 @@ Functions to extract scenario data from json files: dataR.h (lines 293-399)
 
 #### 6. Time Strike:
 * **Overview:** To implement the Time Strike Ability we created a new structure called Time_Strike with 3 components:
-An array of Skills.
-An int value called “used”, to keep track if we have used it during the battle.
-An int value called “num_skills” , to keep track of how many skills are inside the array.
-Then each time we use a Skill it is added to the array of skills and we increment num_skills by 1. If the array is not empty and it has not been used in this battle we can select this ability, then with rand()%num_skills we can get a random index inside the array. Finally we duplicate the skills, double all of its values and return it to continue the battle. We duplicate it to not change the original values of the skill. After using it, “used” becomes 1, and because of that we can’t use it again.
+    * An array of Skills.
+    * An int value called “used”, to keep track if we have used it during the battle.
+    * An int value called “num_skills” , to keep track of how many skills are inside the array.
+
+    Then each time we use a Skill it is added to the array of skills and we increment num_skills by 1. If the array is not empty and it has not been used in this battle we can select this ability, then with rand()%num_skills we can get a random index inside the array. Finally we duplicate the skills, double all of its values and return it to continue the battle. We duplicate it to not change the original values of the skill. After using it, “used” becomes 1, and because of that we can’t use it again.
 * **Time:** 1-3h
 * **Location:**
     * structures.h (from line 72) → Declaration of structure.
     * combat.h (from line 322) → Time strike allocation.
     * combat.h (from line 48) → Implementation of Time strike.
+
+#### 7. Game turns:
+* **Overview:** To implement this feature we first need to define two structures: 
+    * Turn → name, modifiers, type, enemies and next turn.
+    * Queue → first and last turns.
+
+    Also we define a function that adds a turn into the queue called AddElement and the function to create the queue called createQueue. This function allocates N turns where N is defined as the macro NUM_TURNS, randomly selects if the turn is a player or enemy turn (indicated by type integer), sets the name and if it is an enemy turn it randomly selects which enemy is attacking that turn. Finally it uses AddElement to add it to the queue.
+* **Time:** 4-6h
+* **Location:**
+    * queue.h → All of the creation of the Queue.
+
 
 
 ### Desirable objectives met:
