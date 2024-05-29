@@ -249,7 +249,13 @@ Our implementation has some pros and cons.
 
 
 ### Desirable objectives met:
+#### 1. Data reading(Loading) system:
+#### 2. Execution time analysis:
+#### 3. Search Algorithms: 
+
 ### Optional objectives met:
+#### 1. UX/UI improvements:
+#### 2. Saving/Loading game:
 
 ***
 
