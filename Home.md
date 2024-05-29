@@ -1,5 +1,7 @@
 # Readme: The curse of Saint Papadiamantis
 
+***
+
 <div align="justify">
 
 ## Participants: Name - UPF Nº - Github
@@ -8,6 +10,8 @@ Oscar Salueña Pujolràs - U232300 - OscarSalu85/patata85
 Alex Roig Balsells - U233528 - Roigbal2
 
 Guillermo Sánchez Bordejé - U231911 - Guille22Hola
+
+***
 
 ## Table of contents:
 1. Introduction
@@ -23,8 +27,13 @@ Guillermo Sánchez Bordejé - U231911 - Guille22Hola
 4. Ethical Considerations
 5. References
 
+***
+
 ## Introduction:
 This section should describe the context, problem definition, existing solutions you looked at for inspiration, your proposal and objectives met, and the structure of the report.
+
+***
+
 ## Project Objectives:
 ### Mandatory objectives met:
 #### 1. Creation of the main character and the rest of the structs:
@@ -129,7 +138,7 @@ In terms of time it takes O(N) time to extract all the information of the json a
     * dataR.h (from line 293) → Data read of scenarios.
     * game.h (from line 423) → Memory allocation for scenarios.
     * structures.h (from line 43) → Declaration of structures.
-#### 3. Creation of a graph of scenarios.
+#### 3. Creation of a graph of scenarios:
 * **Overview:** When creating the graph for the scenarios, we decided to implement a rather different approach. Inside of the main data struct the current_scenario structure is contained. This scenario would count as the root of a tree-like structure. Inside each scenario structure there’s 2 string variables containing the name of the adjacent scenarios. When the player wants to move to the next scenario, the name of the adjacent scenarios are printed on screen. After selecting one of them, the program will obtain the information of that scenario through the scenario_list structure also found in the main data struct and move the root to this new scenario. This allows the program to not need to create a fully connected graph from the get go. It will rather create the graph step by step until the final scenario. Each node has 2 possible adjacent scenarios to go through indicated in the ScenarioData.json file. Additionally, all the information from the scenarios is pulled from the mentioned json file.
 * **Time**: 
     * 2-3 hours to complete the graph traversal system.
@@ -138,6 +147,76 @@ In terms of time it takes O(N) time to extract all the information of the json a
 * **Location:**
 Scenario traversal is located inside the Decision function in game.h (lines 538-651)
 Functions to extract scenario data from json files: dataR.h (lines 293-399)
+
+#### 4. Battle System:
+
+#### 5. Enemies:
+* **Overview:** 
+To implement this feature our approach was to create a json file with all the enemies. 
+The format of the json is:
+```javascript
+    “Enemies”:
+    {
+	“name”:""
+        {
+		"hp":,
+		"atk":,
+		"def":,
+		"num_skills":,
+		"skills":[
+                            {
+	                        "name":""
+                            },
+			    ...
+                    ]
+        },
+	...
+    }
+
+```
+
+
+* In each enemy we have:
+    * The health of the enemy (int).
+    * The attack of the enemy (int).
+    * The defense of the enemy (int).
+    * The number of skills of the enemy (int).
+    * The array of skills of the enemy where each has its name (string).
+
+
+    To use them we extract them from the json, put them in structures and set them inside the options of the scenarios. The skills are extracted from another json just for the skills of the enemies similar to the one used for the skills of the player.
+
+    This is the structure for the enemies:
+
+```C
+    typedef struct Enemy{
+        char *name;
+        int hp;
+        int atk;
+        int def;
+        int num_skills;
+        Skills skill[ENEMY_SKILL_AMM];
+    }Enemy;
+
+```
+In terms of time it takes O(N) time to extract all the information of the json and O(N)  in terms of space to store them, considering N the number of enemies.
+
+Our implementation has some pros and cons.
+* Pros: 
+    * Easy to add enemies and to work with them.
+* Cons:
+    * Takes time and a lot of lines of code to implement the extraction of the json.
+
+* **Time:** 6-10h, due to a continuous update of the system during the whole project.
+* **Location:**
+    * enemyData.json → Json with all enemies.
+    * enemySkill.json → Json with all enemy skills.
+    * dataR.h (from line 208) → Data read of enemies.
+    * game.h (from line 463) → Memory allocation for enemies.
+    * structures.h (from line 43) → Declaration of structures.
+
+
+
 
 #### 6. Time Strike:
 * **Overview:** To implement the Time Strike Ability we created a new structure called Time_Strike with 3 components:
@@ -166,6 +245,8 @@ Functions to extract scenario data from json files: dataR.h (lines 293-399)
 
 ### Desirable objectives met:
 ### Optional objectives met:
+
+***
 
 ## Solution:
 ### System Architecture:
@@ -204,11 +285,13 @@ To read them we just go line by line and print each individual pixel, when the l
 
 The rest of the data is found in Json files due to how it is structured. In these files we save the data, the skills, scenarios and enemies.
 
+***
+
 ## Ethical considerations:
 
 We ensure that every line of our code has been created by ourselves and we haven’t copied or searched on any web page or used any AI tool such as ChatGPT, Perplexity… in order to create and develop our code. Since our first moment we have created our code without the necessity of copying anything, but what we have done is search in some web pages some information on how some aspects of the code (Json, structures…) works. This research was done solely to enhance our understanding and improve the quality of our code, ensuring it is both efficient and clear. Our goal has always been to make our code as clear and understandable as possible. We believe that clarity is essential for effective teamwork and collaboration.We are committed to ethical development practices. This includes acknowledging our sources of information when we research coding techniques. We promote a culture of transparency and collaboration within our team. Every member is encouraged to the principles of originality and ethical coding practices. We strive for continuous improvement in our coding practices. This involves ongoing learning and staying updated with the latest developments in coding standards and always maintaining the originality and integrity of our work.
 
-
+***
 
 ## References:
 https://www.geeksforgeeks.org/cjson-json-file-write-read-modify-in-c/
