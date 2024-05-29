@@ -252,6 +252,21 @@ Our implementation has some pros and cons.
 ### System Architecture:
 ![Alt text](https://i.imgur.com/uQpYR9u.png "System Architecture")
 
+When you start the game you are presented with 2 main options (Plus the configure option to change character data), these are to start a new game and to continue. Of course you can’t continue if there is no data in the SaveData.json. 
+
+If you choose continue it will read the data from the SaveData.json, put it in their corresponding structures and also extract all the additional data from the other json files like the information of the skills, scenarios and enemies. After everything is where it has to be it will proceed to the main loop.
+
+If you choose to start a new game the game will present a menu to you where you can input your name, stats and skills. After finishing to configure your character it will go to the continue block  and proceed to the main loop.
+
+In the main loop it follows this order of events:
+* It prints the current scenario.
+* It shows the decision for the player and lets the player choose with a menu.
+* After choosing the option it plays the combat. If you lose you repeat the scenario and if you win you go to the next one.
+* After defeating the final combat it proceeds to the last block, the End.
+
+In the end block it congratulates the player for the victory and makes the player select if they want to exit the game or create a new game with a menu.
+
+
 ### Error Handling:
 Our approach was to reduce the probability of error by making sure the data imputed by the player or the content in files  is correct and making the system work based on the fact that the data is correct.
 
