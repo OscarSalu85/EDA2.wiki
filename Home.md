@@ -149,6 +149,11 @@ Scenario traversal is located inside the Decision function in game.h (lines 538-
 Functions to extract scenario data from json files: dataR.h (lines 293-399)
 
 #### 4. Battle System:
+* **Overview:**
+To implement the battle system into our game, we had to take into account multiple things such as the player’s stats, the stats of the enemies, the data of the skills used and the turn order. Each combat consists of 1 versus 3 battles where the player must face off against multiple opponents at the same time. In order to balance this, the creation of the turn order goes as follows: Each turn there’s a 50% chance of it being a player turn and 50% chance of it being the turn of a singular enemy decided later through another random function. This makes it so the player is not quickly overwhelmed by the many enemies on screen. The player and each enemy also counted with a variety of skills. While each enemy only has access to 2 skills, the player can choose 4 skills from a list of 15 different abilities, each one with their own modifiers affecting attack, defense and hit point and a damage stat. One of the limitations of these skills, though, is that the modifiers only affect the player, limiting the versatility of some options in combat. For calculating the damage of each attack, we use the following formula: damage = (attack_p1 * skill_dmg) - defense_p2.
+Aside from that, we implemented the necessary function to be able to select an enemy target before selecting a skill so that the player is able to have more control over the battles. We also implemented an input option for the player to see more detailed information on their skills for better user experience. As an added reward after each combat, the player is also rewarded with 20 new stat points to invest after victory. In terms of efficiency, our combat system has a time complexity of roughly O(n).
+* **Time:** 8-9 hours for all the combat functionalities and bug fixes
+* **Location:** combat.h (lines 12-353)
 
 #### 5. Enemies:
 * **Overview:** 
