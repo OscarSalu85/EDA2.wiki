@@ -463,8 +463,11 @@ We ensure that every line of our code has been created by ourselves and we haven
 
 ## References:
 https://www.geeksforgeeks.org/cjson-json-file-write-read-modify-in-c/
+
 https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_(Select_Graphic_Rendition)_parameters
+
 https://stackoverflow.com/questions/3219393/stdlib-and-colored-output-in-c
+
 https://www.geeksforgeeks.org/clearing-the-input-buffer-in-cc/
 
 </div>
