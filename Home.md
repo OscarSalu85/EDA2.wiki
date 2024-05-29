@@ -30,7 +30,26 @@ Guillermo Sánchez Bordejé - U231911 - Guille22Hola
 ***
 
 ## Introduction:
-This section should describe the context, problem definition, existing solutions you looked at for inspiration, your proposal and objectives met, and the structure of the report.
+When creating our game, The Curse of Saint Papadiamantis, we quickly decided on the concept of a boat having been taken over by various beings from the novels created by H.P lovecraft, specifically the Cthulhu mythos. In this game you would board the ship and instantly notice something was off and, after a series of combats against different creatures, you would eventually have to face off against one of Lovecraft’s most known creations: Cthulhu. 
+This project had some problems that we had to deal with along the way like many others. The main issues arose when dealing with memory due to working with pointers on many occasions, especially when trying to manage the json files where we stored our information. The problem was eventually solved by making sure all the memory was allocated correctly and no overflows would appear when playing. As we expanded the json files, we also had to dramatically increase the size of the buffer so that all the information within could be obtained correctly. Another big issue we encountered had to do with asking the user for an input through the console using the scanf function. We didn’t realize until much later that this function would leave input buffers behind which needed to be dealt with before asking for a new input, this made asking for user input at the beginning really messy and overly complicated. Once we found the way to fix it we didn’t have many more issues with that.
+Throughout this project we have met the following objectives:
+* **Mandatory:**
+    * Creation of the main character with the basic attributes mentioned above (Name, abilities, HP, ATT, DEF, and any other attribute defined by the programmers) and the rest of the structs.
+    * Each scenario must present a text telling a piece of the story and a decision. Depending on the player's decision, a narrative text and between zero and two battles with enemies should be presented.
+    * Creation of a graph (by adjacency matrix or adjacency list) of 4 scenarios.
+    * A basic battle system that allows the player to choose one of 4 moves with a simple effect (damage_p2 = attack_p1 - defense_p2) in turns, taking into account multipliers and effects of the abilities.
+    * The game must feature several types of enemies (minimum 3 different ones). The enemy selection system for battle is left to the programmers (it can be fixed, random, or designed with an algorithm). Attacks for these enemies should also be pre-configured.
+    * There must be a move called "Time Strike," or an equivalent representative name according to the narrative, which allows access to the history of moves executed by the player (which is a stack) and randomly selects the k-th move executed counting from the last one, then executes it again with double power. This move can only be used once during the battle).
+
+* **Desirable:**
+    * Implementation of a data reading (loading) system from an external file for the initial configuration of the Character, the Scenarios, the skills, and the Enemies. The base file should be a plain text or a JSON formatted file. 
+
+
+
+* **Optional**
+    * Implementation of improvements in the presentation (UX/UI) of the game’s interface to enhance the user experience.
+    * Implementation of a system for saving and loading the game state based on files. (Current scenario, player state, state of the skills dictionary).
+
 
 ***
 
@@ -253,9 +272,6 @@ Our implementation has some pros and cons.
 * **Overview:** We have created 5 different json files to keep track of all the information the game will need. These files contain the data of the scenarios, enemies, skills and even the saved player data. There are 1 or 2 functions designed to extract data specifically from each file, allowing us to extract just the information we want at each moment. Most of these files were originally compacted into a single file. However, as we added more information to these json files, it was made increasingly difficult to manage the data from a single file, so we decided to split it into smaller files. Each function iterates through the specific file and grabs only the information required at the moment. Because these functions use a for loop to iterate through the arrays of data, so the time complexity of them is O(n), being n the number of elements in these arrays. 
 * **Time:** Around 15 hours since there have been many changes and additions to the json files and the functions to extract information.
 * **Location:** dataR.h (all lines), all json files
-
-#### 2. Execution time analysis:
-#### 3. Search Algorithms: 
 
 ### Optional objectives met:
 #### 1. UX/UI improvements:
