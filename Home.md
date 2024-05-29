@@ -139,8 +139,8 @@ In terms of time it takes O(N) time to extract all the information of the json a
 Scenario traversal is located inside the Decision function in game.h (lines 538-651)
 Functions to extract scenario data from json files: dataR.h (lines 293-399)
 
-
-## Error Handling:
+## Solution:
+### Error Handling:
 Our approach was to reduce the probability of error by making sure the data imputed by the player or the content in files  is correct and making the system work based on the fact that the data is correct.
 
 An example would be inputting the index of an array, if we check that the input is a valid index for that array then we won’t have to worry about using that index. 
@@ -148,7 +148,7 @@ An example would be inputting the index of an array, if we check that the input 
 Another example, this one less general and more related to our game would be reading from the files, if we are sure that the files have the correct format and content we don’t have to worry about some content not being there or having an incorrect format, with this we make our code simpler and easier to modify.
 
 
-## Data model design:
+### Data model design:
 ![Alt text](https://i.imgur.com/AvJcG3V.png "Data model")
 
 We can divide the data in two big sections, the data (in RAM) and the Files.
@@ -174,11 +174,11 @@ To read them we just go line by line and print each individual pixel, when the l
 
 The rest of the data is found in Json files due to how it is structured. In these files we save the data, the skills, scenarios and enemies.
 
-## Ethical considerations:
+### Ethical considerations:
 
 We ensure that every line of our code has been created by ourselves and we haven’t copied or searched on any web page or used any AI tool such as ChatGPT, Perplexity… in order to create and develop our code. Since our first moment we have created our code without the necessity of copying anything, but what we have done is search in some web pages some information on how some aspects of the code (Json, structures…) works. This research was done solely to enhance our understanding and improve the quality of our code, ensuring it is both efficient and clear. Our goal has always been to make our code as clear and understandable as possible. We believe that clarity is essential for effective teamwork and collaboration.We are committed to ethical development practices. This includes acknowledging our sources of information when we research coding techniques. We promote a culture of transparency and collaboration within our team. Every member is encouraged to the principles of originality and ethical coding practices. We strive for continuous improvement in our coding practices. This involves ongoing learning and staying updated with the latest developments in coding standards and always maintaining the originality and integrity of our work.
 
-## References:
+### References:
 https://www.geeksforgeeks.org/cjson-json-file-write-read-modify-in-c/
 
 
