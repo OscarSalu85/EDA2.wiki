@@ -139,6 +139,19 @@ In terms of time it takes O(N) time to extract all the information of the json a
 Scenario traversal is located inside the Decision function in game.h (lines 538-651)
 Functions to extract scenario data from json files: dataR.h (lines 293-399)
 
+#### 6. There must be a move called "Time Strike," or an equivalent representative name according to the narrative, which allows access to the history of moves executed by the player (which is a stack) and randomly selects the k-th move executed counting from the last one, then executes it again with double power. This move can only be used once during the battle).
+* **Overview:** To implement the Time Strike Ability we created a new structure called Time_Strike with 3 components:
+An array of Skills.
+An int value called “used”, to keep track if we have used it during the battle.
+An int value called “num_skills” , to keep track of how many skills are inside the array.
+Then each time we use a Skill it is added to the array of skills and we increment num_skills by 1. If the array is not empty and it has not been used in this battle we can select this ability, then with rand()%num_skills we can get a random index inside the array. Finally we duplicate the skills, double all of its values and return it to continue the battle. We duplicate it to not change the original values of the skill. After using it, “used” becomes 1, and because of that we can’t use it again.
+* **Time:** 1-3h
+* **Location:**
+    * structures.h (from line 72) → Declaration of structure.
+    * combat.h (from line 322) → Time strike allocation.
+    * combat.h (from line 48) → Implementation of Time strike.
+
+
 ### Desirable objectives met:
 ### Optional objectives met:
 
