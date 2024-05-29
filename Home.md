@@ -27,7 +27,7 @@ Guillermo Sánchez Bordejé - U231911 - Guille22Hola
 This section should describe the context, problem definition, existing solutions you looked at for inspiration, your proposal and objectives met, and the structure of the report.
 ## Project Objectives:
 ### Mandatory objectives met:
-#### 1. Creation of the main character with the basic attributes mentioned above (Name, abilities, HP, ATT, DEF, and any other attribute defined by the programmers) and the rest of the structs.
+#### 1. Creation of the main character and the rest of the structs:
 * **Overview:** When it came to creating the main character, we created 3 separate functions that would manage the configuration of all the attributes the main character should have. These attributes being: Name, skills and stats (HP, ATK, DEF).
 
     1. **Name selection function:** 
@@ -44,7 +44,7 @@ Finally, the sceneNodes struct was simply a Scenario array containing all the in
     * Character creation and configuration: game.h file (lines 17-376)
     * Data structs: structures.h file 
 
-#### 2. Each scenario must present a text telling a piece of the story and a decision. Depending on the player's decision, a narrative text and between zero and two battles with enemies should be presented.
+#### 2. Scenarios:
 * **Overview:**  To implement this feature our approach was to create a json file with all the scenarios. Each one has a decision between two options where each one has its own combat with fixed enemies and a link to the next location (Also fixed).
 
 ```javascript
@@ -129,7 +129,7 @@ In terms of time it takes O(N) time to extract all the information of the json a
     * dataR.h (from line 293) → Data read of scenarios.
     * game.h (from line 423) → Memory allocation for scenarios.
     * structures.h (from line 43) → Declaration of structures.
-#### 3. Creation of a graph (by adjacency matrix or adjacency list) of 4 scenarios.
+#### 3. Creation of a graph of scenarios.
 * **Overview:** When creating the graph for the scenarios, we decided to implement a rather different approach. Inside of the main data struct the current_scenario structure is contained. This scenario would count as the root of a tree-like structure. Inside each scenario structure there’s 2 string variables containing the name of the adjacent scenarios. When the player wants to move to the next scenario, the name of the adjacent scenarios are printed on screen. After selecting one of them, the program will obtain the information of that scenario through the scenario_list structure also found in the main data struct and move the root to this new scenario. This allows the program to not need to create a fully connected graph from the get go. It will rather create the graph step by step until the final scenario. Each node has 2 possible adjacent scenarios to go through indicated in the ScenarioData.json file. Additionally, all the information from the scenarios is pulled from the mentioned json file.
 * **Time**: 
     * 2-3 hours to complete the graph traversal system.
@@ -139,7 +139,7 @@ In terms of time it takes O(N) time to extract all the information of the json a
 Scenario traversal is located inside the Decision function in game.h (lines 538-651)
 Functions to extract scenario data from json files: dataR.h (lines 293-399)
 
-#### 6. There must be a move called "Time Strike," or an equivalent representative name according to the narrative, which allows access to the history of moves executed by the player (which is a stack) and randomly selects the k-th move executed counting from the last one, then executes it again with double power. This move can only be used once during the battle).
+#### 6. Time Strike:
 * **Overview:** To implement the Time Strike Ability we created a new structure called Time_Strike with 3 components:
 An array of Skills.
 An int value called “used”, to keep track if we have used it during the battle.
