@@ -264,6 +264,36 @@ Our implementation has some pros and cons.
 * **Location:** printPlus.h(all lines), all .txt files are images
 
 #### 2. Saving/Loading game:
+* **Overview:** In order to save and load the data of the player we implemented the load_data() and save_data() functions that make use of the cJSON library. These 2 functions access the json file named SaveData.json and use it to accomplish their respective tasks. The SaveData.json file has the following structure:
+```javascript
+    {
+	"Character":	{
+		"name":	"",
+		"stats":	{
+			"HP":	0,
+			"ATK":	0,
+			"DEF":	0
+		},
+		"skills":	[{
+				"skill_name":	""
+			}, {
+				"skill_name":	""
+			}, {
+				"skill_name":	""
+			}, {
+				"skill_name":	""
+			}]
+	},
+	"Current_Scenario":	{
+		"name":	""
+	}
+    }
+
+```
+The save_data() function stores the name of the character, its stats, the name of the chosen skills and the name of the scenario the player is located in when the game is saved. The load_data() function, on the other hand, retrieves these values and stores them on the “data” data structure. From there, the game obtains the additional information on the skills and scenarios using the skill and scenario lists from the load_skill() and get_scenario_node() functions. The save_data() and load_data() functions have a time complexity of save_data is O(n+m) being n the size of the json file and m the size of the skill array and the load_data function has a time complexity of also O(n+m). 
+
+* **Time:** 4-5 hours
+* **Location:** dataR.h (lines 13-130) , SaveData.json 
 
 ***
 
@@ -332,5 +362,6 @@ We ensure that every line of our code has been created by ourselves and we haven
 https://www.geeksforgeeks.org/cjson-json-file-write-read-modify-in-c/
 https://en.wikipedia.org/wiki/ANSI_escape_code#SGR_(Select_Graphic_Rendition)_parameters
 https://stackoverflow.com/questions/3219393/stdlib-and-colored-output-in-c
+https://www.geeksforgeeks.org/clearing-the-input-buffer-in-cc/
 
 </div>
