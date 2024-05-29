@@ -250,11 +250,19 @@ Our implementation has some pros and cons.
 
 ### Desirable objectives met:
 #### 1. Data reading(Loading) system:
+* **Overview:** We have created 5 different json files to keep track of all the information the game will need. These files contain the data of the scenarios, enemies, skills and even the saved player data. There are 1 or 2 functions designed to extract data specifically from each file, allowing us to extract just the information we want at each moment. Most of these files were originally compacted into a single file. However, as we added more information to these json files, it was made increasingly difficult to manage the data from a single file, so we decided to split it into smaller files. Each function iterates through the specific file and grabs only the information required at the moment. Because these functions use a for loop to iterate through the arrays of data, so the time complexity of them is O(n), being n the number of elements in these arrays. 
+* **Time:** Around 15 hours since there have been many changes and additions to the json files and the functions to extract information.
+* **Location:** dataR.h (all lines), all json files
+
 #### 2. Execution time analysis:
 #### 3. Search Algorithms: 
 
 ### Optional objectives met:
 #### 1. UX/UI improvements:
+* **Overview:** We have added some features to improve the presentation of the game in order to enhance the user’s experience. The most noticeable improvement is the graphic representation of the scenarios on screen. We have drawn each scenario in pixel art, converted them into txt files containing the rgb data of each pixel in the art. This data is later converted into its respective color and printed using the printImage() and printColor() functions. We have designed 9 of these unique images for the player to feel more immersed in each scenario. Another functionality we added was for the printed text to be printed character by character and not suddenly like the usual print function would do. This was done by using the printText and printFormattedText (in the case of prints with variables) functions. This helps the player keep track of what is currently happening without getting lost in walls of text that suddenly appear. Finally, we added a function to clear the terminal screen after each separate section of the game or between menus. We created this functionality to keep the terminal clean and only showing what the player should see at the moment and not have to constantly look up information on the messy terminal.
+* **Time:** 5-6 hours implementing the functions, 6-7 hours to design and draw each image.
+* **Location:** printPlus.h(all lines), all .txt files are images
+
 #### 2. Saving/Loading game:
 
 ***
