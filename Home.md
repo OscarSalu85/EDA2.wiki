@@ -250,6 +250,7 @@ Our implementation has some pros and cons.
 
 ## Solution:
 ### System Architecture:
+![Alt text](https://i.imgur.com/uQpYR9u.png "System Architecture")
 
 ### Error Handling:
 Our approach was to reduce the probability of error by making sure the data imputed by the player or the content in files  is correct and making the system work based on the fact that the data is correct.
