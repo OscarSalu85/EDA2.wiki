@@ -161,6 +161,18 @@ The current scenario is extracted from the Save Data Json and once we change the
 The scenes in sceneNodes are extracted from the Scenario Data Json, the enemies inside the scenarios are extracted from the Enemy data Json, the skills from the enemies are extracted from the Enemy Skill data Json and finally the images of the scenarios are extracted from the images text files.
 
 ## Dataset description and processing:
+As stated in the previous section we divide our dataset in two types of files, json files and text files.
+
+The text files are reserved for the images, the purpose of these files is to be read, processed and printed as images inside the terminal. Instead of using raw RGB text files (all red, green and blue colors for the pixels separated by commas) we designed a format more human readable which also incorporates more info like the dimensions of the image and divides the pixels into groups of pixels of the same color to optimize the reading of the file.
+
+An example of the format for the group of pixels is this:
+
+* N 5 173;176;214 NSL
+
+The N represents that this should print a null character, the 5 the number of pixels, the numbers separated by semicolons is the color of background and NSL means that the line is still not finished and because of that it should not jump to the next line.
+To read them we just go line by line and print each individual pixel, when the last parameter is SL we jump to the next line.
+
+The rest of the data is found in Json files due to how it is structured. In these files we save the data, the skills, scenarios and enemies.
 
 ## Ethical considerations:
 
