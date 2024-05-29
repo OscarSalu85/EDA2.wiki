@@ -51,7 +51,7 @@ Finally, the sceneNodes struct was simply a Scenario array containing all the in
 * **Time:** 10-15h due to these functions and structures needing to be constantly updated and implemented in almost every part of the code.
 * **Location:**
     * Character creation and configuration: game.h file (lines 17-376)
-    * Data structs: structures.h file 
+    * Data structs: structures.h file,  queue.h file (lines 8-20)
 
 #### 2. Scenarios:
 * **Overview:**  To implement this feature our approach was to create a json file with all the scenarios. Each one has a decision between two options where each one has its own combat with fixed enemies and a link to the next location (Also fixed).
@@ -82,7 +82,7 @@ Finally, the sceneNodes struct was simply a Scenario array containing all the in
     ]
 ```
 
-1. **In each scenario we have:**
+* In each scenario we have:
     * A name that identifies the scenario (string).
     * The name of the image file of the scenario (string).
     * The description of the scenario (string).
